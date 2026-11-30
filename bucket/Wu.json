@@ -39,13 +39,15 @@
     "$helper = (Resolve-Path \"$bucketsdir/*/scripts/persist-external.ps1\" -ErrorAction SilentlyContinue | Select-Object -First 1).Path",
     "if (!$helper) { throw 'persist_external: persist-external.ps1 not found under scripts/ in any bucket' }",
     ". $helper",
-    "Invoke-PersistExternalInstall -Manifest $manifest -PersistDir $persist_dir -Dir $dir"
+    "Invoke-PersistExternalInstall -Manifest $manifest -PersistDir $persist_dir -Dir $dir",
+    "if (Test-Path \"$dir\\install-context.reg\") { reg import \"$dir\\install-context.reg\"; if ($LASTEXITCODE -ne 0) { warn \"reg import install-context failed with exit code $LASTEXITCODE\" } } else { warn 'install-context.reg not generated; skipping context menu import' }"
   ],
   "pre_uninstall": [
     "$helper = (Resolve-Path \"$bucketsdir/*/scripts/persist-external.ps1\" -ErrorAction SilentlyContinue | Select-Object -First 1).Path",
     "if (!$helper) { throw 'persist_external: persist-external.ps1 not found under scripts/ in any bucket' }",
     ". $helper",
-    "Invoke-PersistExternalInstall -Manifest $manifest -PersistDir $persist_dir -Dir $dir"
+    "Invoke-PersistExternalInstall -Manifest $manifest -PersistDir $persist_dir -Dir $dir",
+    "if (Test-Path \"$dir\\uninstall-context.reg\") { reg import \"$dir\\uninstall-context.reg\"; if ($LASTEXITCODE -ne 0) { warn \"reg import uninstall-context failed with exit code $LASTEXITCODE\" } } else { warn 'uninstall-context.reg not found; skipping context menu removal' }"
   ],
   "bin": "bin\\wu.exe",
   "shortcuts": [
@@ -56,8 +58,7 @@
   ],
   "notes": [
     "Please disable auto-update in Wu's settings, or the updater installs a second copy outside Scoop's directory.",
-    "Context menu: reg import \"$dir\\install-context.reg\"",
-    "Remove context menu: reg import \"$dir\\uninstall-context.reg\" (run before uninstalling)",
+    "Context menu is imported automatically during install/update and removed automatically before uninstall.",
     "Settings and databases are kept in persist\\Wu via persist_external - purge with: scoop uninstall Wu -p"
   ],
   "checkver": "github",
