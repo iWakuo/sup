@@ -1,12 +1,12 @@
 {
-    "version": "1.5.5",
+    "version": "1.5.6",
     "description": "c001apk - Flutter 编写的 Coolapk 第三方客户端",
     "homepage": "https://github.com/TG-Twilight/c001apk",
     "license": "Unknown",
     "architecture": {
         "64bit": {
-            "url": "https://github.com/TG-Twilight/c001apk/releases/download/1.5.5-release/c001apk-1.5.5+20261129-windows-x86_64.zip",
-            "hash": "2ea7d231c108c27b591fb30443286e45b9aa5f8abe4d1bd3e62e83317e766909"
+            "url": "https://github.com/TG-Twilight/c001apk/releases/download/1.5.6-release/c001apk-1.5.6+20261201-windows-x86_64.zip",
+            "hash": "a3e080400d3941a3ba0fccd0724989f9814938d13a0d56898b980ad46c50a777"
         }
     },
     "bin": "c001apk.exe",
