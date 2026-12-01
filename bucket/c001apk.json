@@ -1,17 +1,20 @@
 {
-    "version": "1.5.2",
+    "version": "1.5.5",
     "description": "c001apk - Flutter 编写的 Coolapk 第三方客户端",
     "homepage": "https://github.com/TG-Twilight/c001apk",
     "license": "Unknown",
     "architecture": {
         "64bit": {
-            "url": "https://github.com/TG-Twilight/c001apk/releases/download/1.5.2-release/c001apk-1.5.2+20261108-windows-x86_64.zip",
-            "hash": "22eb0c9c10d6a2de15a7e31502082bac5cbd6b9e934f3e926ed1e6adf2d7401f"
+            "url": "https://github.com/TG-Twilight/c001apk/releases/download/1.5.5-release/c001apk-1.5.5+20261129-windows-x86_64.zip",
+            "hash": "2ea7d231c108c27b591fb30443286e45b9aa5f8abe4d1bd3e62e83317e766909"
         }
     },
     "bin": "c001apk.exe",
     "shortcuts": [
-        ["c001apk.exe", "c001apk"]
+        [
+            "c001apk.exe",
+            "c001apk"
+        ]
     ],
     "post_install": [
         "$target = Join-Path $env:APPDATA 'bggRGjQaUbCoE'",
@@ -35,18 +38,19 @@
         "}"
     ],
     "checkver": {
-        "github": "https://github.com/TG-Twilight/c001apk",
-        "regex": "([\\d.]+)-release"
+        "url": "https://api.github.com/repos/TG-Twilight/c001apk/releases/latest",
+        "jsonpath": "$.assets[?(@.name =~ /windows-x86_64\\.zip$/)].name",
+        "regex": "c001apk-([\\d.]+)\\+(\\d{8})-windows-x86_64\\.zip"
     },
     "autoupdate": {
         "architecture": {
             "64bit": {
-                "url": "https://github.com/TG-Twilight/c001apk/releases/download/$version-release/c001apk-$version+20261108-windows-x86_64.zip"
+                "url": "https://github.com/TG-Twilight/c001apk/releases/download/$match1-release/c001apk-$match1+$match2-windows-x86_64.zip"
             }
         },
         "hash": {
-            "url": "https://github.com/TG-Twilight/c001apk/releases/download/$version-release/SHA256SUMS.txt",
-            "regex": "([a-f0-9]{64})\\s+c001apk-$version\\+20261108-windows-x86_64\\.zip"
+            "url": "https://github.com/TG-Twilight/c001apk/releases/download/$match1-release/SHA256SUMS.txt",
+            "regex": "([a-f0-9]{64})\\s+c001apk-$match1\\+$match2-windows-x86_64\\.zip"
         }
     }
 }
