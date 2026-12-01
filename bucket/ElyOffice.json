@@ -1,0 +1,123 @@
+{
+    "version": "0.1.18",
+    "description": "Ely Office: offline-first desktop apps in Rust and GPUI",
+    "homepage": "https://office.elygpui.com",
+    "license": "MIT",
+    "checkver": {
+        "github": "https://github.com/ELY-Open-Source/ElyOffice"
+    },
+    "url": "https://github.com/ELY-Open-Source/ElyOffice/releases/download/v0.1.18/ElyOffice-0.1.18-windows-x86_64-setup.exe",
+    "autoupdate": {
+        "url": "https://github.com/ELY-Open-Source/ElyOffice/releases/download/v$version/ElyOffice-$version-windows-x86_64-setup.exe"
+    },
+    "hash": "sha256:ca923097ce4aa12a40d8a31cdffbc2f072bd75c1adf3ff1e0ec7cefb86460967",
+    "env_set": {
+        "ELY_LOK_DIR": "$dir\\program"
+    },
+    "bin": [
+        "ely-doc.exe",
+        "ely-mail.exe",
+        "ely-mark.exe",
+        "ely-pdf.exe",
+        "ely-show.exe",
+        "ely-table.exe",
+        "ely-tree.exe"
+    ],
+    "shortcuts": [
+        ["ely-doc.vbs",   "Ely Office - Doc",   "", "ely-doc.ico"],
+        ["ely-mail.vbs",  "Ely Office - Mail",  "", "ely-mail.ico"],
+        ["ely-mark.vbs",  "Ely Office - Mark",  "", "ely-mark.ico"],
+        ["ely-pdf.vbs",   "Ely Office - PDF",   "", "ely-pdf.ico"],
+        ["ely-show.vbs",  "Ely Office - Show",  "", "ely-show.ico"],
+        ["ely-table.vbs", "Ely Office - Table", "", "ely-table.ico"],
+        ["ely-tree.vbs",  "Ely Office - Tree",  "", "ely-tree.ico"]
+    ],
+    "pre_install": [
+        "Expand-7zipArchive (Get-ChildItem \"$dir\\*.exe\" | Select-Object -First 1).FullName \"$dir\\_extract\" -Switches '-xr!$PLUGINSDIR -xr!$_12_ -xr!uninstall.exe'",
+        "$__app7z = Get-ChildItem \"$dir\\_extract\" -Recurse -Filter 'app-*.7z' | Select-Object -First 1",
+        "if ($__app7z) { Expand-7zipArchive $__app7z.FullName \"$dir\" -Switches '-xr!$PLUGINSDIR -xr!$_12_'; Remove-Item \"$dir\\_extract\" -Recurse -Force } else { Move-Item \"$dir\\_extract\\*\" \"$dir\" -Force; Remove-Item \"$dir\\_extract\" -Recurse -Force }",
+        "foreach ($a in 'doc','mail','mark','pdf','show','table','tree') { Set-Content -Path \"$dir\\ely-$a.vbs\" -Encoding ASCII -Value \"Set fso = CreateObject(\"\"Scripting.FileSystemObject\"\")`r`nSet sh = CreateObject(\"\"WScript.Shell\"\")`r`ndir = fso.GetParentFolderName(WScript.ScriptFullName)`r`nsh.Environment(\"\"Process\"\")(\"\"ELY_LOK_DIR\"\") = dir & \"\"\\program\"\"`r`nsh.Run \"\"\"\"\"\"\"\" & dir & \"\"\\ely-$a.exe\"\"\"\"\"\", 1, False\" }",
+        "Remove-Item -LiteralPath (Join-Path $dir '$_12_') -Recurse -Force -ErrorAction SilentlyContinue",
+        "Remove-Item -LiteralPath (Join-Path $dir '$PLUGINSDIR') -Recurse -Force -ErrorAction SilentlyContinue",
+        "if (Test-Path \"$dir\\uninstall.exe\") { Remove-Item \"$dir\\uninstall.exe\" -Force -ErrorAction SilentlyContinue }"
+    ],
+    "post_install": [
+        "[Environment]::SetEnvironmentVariable('ELY_LOK_DIR', \"$dir\\program\", 'User')",
+        "$sig = '[DllImport(\"user32.dll\", SetLastError=true, CharSet=CharSet.Auto)] public static extern IntPtr SendMessageTimeout(IntPtr hWnd, uint Msg, UIntPtr wParam, string lParam, uint fuFlags, uint uTimeout, out UIntPtr lpdwResult);'",
+        "$t = Add-Type -MemberDefinition $sig -Name 'Win32SendMessageTimeout' -Namespace Win32 -PassThru; $r = [UIntPtr]::Zero; $t::SendMessageTimeout([IntPtr]0xffff, 0x1A, [UIntPtr]::Zero, 'Environment', 2, 5000, [ref]$r) | Out-Null",
+        "$baseDir = Join-Path $env:LOCALAPPDATA 'ElyOffice'",
+        "if (-not (Test-Path $persist_dir)) { New-Item -ItemType Directory -Path $persist_dir -Force | Out-Null }",
+        "if (Test-Path $baseDir) {",
+        "    $item = Get-Item $baseDir -Force",
+        "    if ($item.LinkType -eq 'Junction') {",
+        "        if (-not (@($item.Target) -contains $persist_dir)) {",
+        "            cmd /c rmdir \"$baseDir\"",
+        "            New-Item -ItemType Junction -Path $baseDir -Target $persist_dir | Out-Null",
+        "        }",
+        "    } else {",
+        "        Get-ChildItem -Path $baseDir -Force | ForEach-Object { Copy-Item -Path $_.FullName -Destination $persist_dir -Recurse -Force }",
+        "        Remove-Item -Path $baseDir -Recurse -Force",
+        "        New-Item -ItemType Junction -Path $baseDir -Target $persist_dir | Out-Null",
+        "    }",
+        "} else {",
+        "    New-Item -ItemType Junction -Path $baseDir -Target $persist_dir | Out-Null",
+        "}",
+        "$apps = @(",
+        "    @{ Ext = '.docx'; ProgId = 'ElyDoc.Document';        Name = 'ElyDoc Document' },",
+        "    @{ Ext = '.md';   ProgId = 'ElyMark.Markdown';       Name = 'ElyMark Markdown' },",
+        "    @{ Ext = '.pptx'; ProgId = 'ElyShow.Presentation';   Name = 'ElyShow Presentation' },",
+        "    @{ Ext = '.xlsx'; ProgId = 'ElyTable.Spreadsheet';   Name = 'ElyTable Spreadsheet' }",
+        ")",
+        "foreach ($app in $apps) {",
+        "    $extKey = \"HKCU:\\Software\\Classes\\$($app.Ext)\"",
+        "    $progId = $app.ProgId",
+        "    $progIdKey = \"HKCU:\\Software\\Classes\\$progId\"",
+        "    if (-not (Test-Path $extKey)) { New-Item -Path $extKey -Force | Out-Null }",
+        "    Set-Item -Path $extKey -Value $progId -Force",
+        "    if (-not (Test-Path $progIdKey)) { New-Item -Path $progIdKey -Force | Out-Null }",
+        "    Set-Item -Path $progIdKey -Value $app.Name -Force",
+        "    New-ItemProperty -Path $progIdKey -Name 'FriendlyTypeName' -Value $app.Name -PropertyType String -Force | Out-Null",
+        "    $shellNew = \"$extKey\\ShellNew\"",
+        "    if (-not (Test-Path $shellNew)) { New-Item -Path $shellNew -Force | Out-Null }",
+        "    New-ItemProperty -Path $shellNew -Name 'NullFile' -Value '' -PropertyType String -Force | Out-Null",
+        "    Remove-ItemProperty -Path $shellNew -Name 'FileName' -Force -ErrorAction SilentlyContinue",
+        "}"
+    ],
+    "pre_uninstall": [
+        "$baseDir = Join-Path $env:LOCALAPPDATA 'ElyOffice'",
+        "if (Test-Path $baseDir) {",
+        "    $item = Get-Item $baseDir -Force",
+        "    if ($item.LinkType -eq 'Junction') { cmd /c rmdir \"$baseDir\" }",
+        "}",
+        "$apps = @(",
+        "    @{ Ext = '.docx'; ProgId = 'ElyDoc.Document' },",
+        "    @{ Ext = '.md';   ProgId = 'ElyMark.Markdown' },",
+        "    @{ Ext = '.pptx'; ProgId = 'ElyShow.Presentation' },",
+        "    @{ Ext = '.xlsx'; ProgId = 'ElyTable.Spreadsheet' }",
+        ")",
+        "foreach ($app in $apps) {",
+        "    $extKey = \"HKCU:\\Software\\Classes\\$($app.Ext)\"",
+        "    $progId = $app.ProgId",
+        "    $shellNew = \"$extKey\\ShellNew\"",
+        "    $currentProgId = (Get-Item -Path $extKey -ErrorAction SilentlyContinue).GetValue('')",
+        "    if ($currentProgId -eq $progId) {",
+        "        Remove-ItemProperty -Path $extKey -Name '(default)' -Force -ErrorAction SilentlyContinue",
+        "        if (Test-Path $shellNew) { Remove-ItemProperty -Path $shellNew -Name 'NullFile' -Force -ErrorAction SilentlyContinue }",
+        "        Remove-Item -Path \"HKCU:\\Software\\Classes\\$progId\" -Recurse -Force -Confirm:$false -ErrorAction SilentlyContinue",
+        "    } else {",
+        "        if (Test-Path $shellNew) { Remove-ItemProperty -Path $shellNew -Name 'NullFile' -Force -ErrorAction SilentlyContinue }",
+        "    }",
+        "}"
+    ],
+    "post_uninstall": [
+        "[Environment]::SetEnvironmentVariable('ELY_LOK_DIR', $null, 'User')"
+    ],
+    "notes": [
+        "Ely Office 是 Rust + GPUI 的离线办公套件（Doc / Mail / Mark / PDF / Show / Table / Tree 七个应用），官方只有 NSIS 安装包，pre_install 用 7z 解包为便携。",
+        "文档引擎为 LibreOfficeKit（随包 program 目录），应用需要环境变量 ELY_LOK_DIR 指向 <安装目录>\\program。pre_install 为每个应用生成 ely-<应用>.vbs 启动器（每次启动自行设置 ELY_LOK_DIR，wscript 静默无黑窗），shortcuts 指向 vbs 并带应用 ico 图标；命令行用 ely-doc 等（shim + env_set）。",
+        "pre_install 解包时用 7z -xr!$PLUGINSDIR -xr!$_12_ 排除 NSIS 临时目录，末尾再兜底删除 $_12_ / $PLUGINSDIR 残留和 uninstall.exe。",
+        "post_install 把 C:\\Users\\<用户>\\AppData\\Local\\ElyOffice 做成 Junction 指向 Scoop 的 persist 目录（只处理这一个目录）：不存在则创建；是普通目录则迁移内容后重建；已是 Junction 但目标不对则用 cmd rmdir 删除链接后重建（只删链接不删目标内容，规避 PS 5.1 递归删除风险）。",
+        "post_install 写入 HKCU 下 .docx/.md/.pptx/.xlsx 的 ProgId 与 ShellNew\\NullFile，提供右键“新建”菜单（ElyDoc / ElyMark / ElyShow / ElyTable）。",
+        "post_install 额外写入用户级 ELY_LOK_DIR 并广播环境变更（直接运行 ely-<应用>.exe 时也能找到引擎）；pre_uninstall 清理 Junction 链接与上述注册表项（按当前默认 ProgId 判断，避免误删其他程序关联），post_uninstall 清理环境变量。ely-*-start.exe 是启动包装器（需 ely-<应用> <显示名> 参数），ely-login.exe 为登录/后台组件，均不暴露。"
+    ]
+}
