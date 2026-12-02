@@ -1,16 +1,16 @@
 {
-    "version": "2.2.4",
+    "version": "2.2.5",
     "description": "截图吧 PP —— 基于 PP-OCRv6 的截图与 OCR 工具",
     "homepage": "https://github.com/1003129155/jietuba",
     "license": "Unknown",
     "architecture": {
         "64bit": {
-            "url": "https://github.com/1003129155/jietuba/releases/download/release-2.2.4/jietuba_pp-release-2.2.4-x64.zip",
-            "hash": "abd5e877407890499daefe860c84829fb310a1bf40175368aade49ff63d692af"
+            "url": "https://github.com/1003129155/jietuba/releases/download/release-2.2.5/jietuba_pp-release-2.2.5-x64.zip",
+            "hash": "bf78533e96727fd9233ba362889b6d031127d138573bfb183a9a5237a2613da4"
         },
         "arm64": {
-            "url": "https://github.com/1003129155/jietuba/releases/download/release-2.2.4/jietuba_pp-release-2.2.4-arm64.zip",
-            "hash": "1f9f61e64d6a9076df6f4b03f8806d3b0c0f71f30307a21a704b923806298018"
+            "url": "https://github.com/1003129155/jietuba/releases/download/release-2.2.5/jietuba_pp-release-2.2.5-arm64.zip",
+            "hash": "585443733c591d5966be9b7dc4c6ed6ad8a590f1be706b1b0b308241939c6123"
         }
     },
     "bin": "jietuba_pp.exe",
