@@ -1,0 +1,39 @@
+{
+    "version": "0.2.0",
+    "description": "An alternative Windows context menu, and more.",
+    "homepage": "https://github.com/std-microblock/breeze-shell",
+    "license": "Unknown",
+    "url": "https://github.com/std-microblock/breeze-shell/releases/download/0.2.0/windows-build.zip",
+    "hash": "",
+    "extract_dir": "x64\\releasedbg",
+    "bin": "breeze.exe",
+    "shortcuts": [
+        [
+            "breeze.exe",
+            "Breeze Shell"
+        ]
+    ],
+    "post_install": [
+        "$breezeData = Join-Path $env:USERPROFILE '.breeze-shell'",
+        "$persistData = Join-Path $persist_dir '.breeze-shell'",
+        "if (!(Test-Path $persistData)) { New-Item -ItemType Directory -Path $persistData -Force | Out-Null }",
+        "if (Test-Path $breezeData) {",
+        "    $item = Get-Item $breezeData -Force",
+        "    if ($item.LinkType -eq 'Junction' -or $item.LinkType -eq 'SymbolicLink') {",
+        "        Remove-Item $breezeData -Force -Recurse",
+        "    } else {",
+        "        Write-Host \"Migrating $breezeData -> $persistData ...\"",
+        "        $null = robocopy $breezeData $persistData /MOVE /E /R:1 /W:1",
+        "        if ($LASTEXITCODE -ge 8) { throw \"Migration failed (robocopy exit code $LASTEXITCODE).\" }",
+        "        if (Test-Path $breezeData) { Remove-Item $breezeData -Force -Recurse }",
+        "    }",
+        "}",
+        "New-Item -ItemType Junction -Path $breezeData -Target $persistData | Out-Null"
+    ],
+    "checkver": {
+        "github": "https://github.com/std-microblock/breeze-shell"
+    },
+    "autoupdate": {
+        "url": "https://github.com/std-microblock/breeze-shell/releases/download/$version/windows-build.zip"
+    }
+}
