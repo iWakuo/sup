@@ -1,12 +1,12 @@
 {
-    "version": "2.4.5+245",
+    "version": "2.6.0+260",
     "description": "文析助手（AsterLink），聚合 17 家网盘与 GitHub 文件源的 Android/Windows 解析与管理工具。",
     "homepage": "https://github.com/z7786/wenxi",
     "license": "AGPL-3.0",
     "architecture": {
         "64bit": {
-            "url": "https://github.com/z7786/wenxi/releases/download/v2.4.5+245/asterlink-2.4.5+245-windows-x64-setup.exe",
-            "hash": "7f08c4501b17f03b24cefd99ddccfda36c5bc314aa9b57fc2947de2ee4101110"
+            "url": "https://github.com/z7786/wenxi/releases/download/v2.6.0+260/asterlink-2.6.0+260-windows-x64-setup.exe",
+            "hash": "f9f65480770a402043c5c29b49e94e763a806e342f5508da46b4f00876316791"
         }
     },
     "innosetup": true,
