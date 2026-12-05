@@ -1,56 +1,66 @@
 {
-	"version": "0.5.0-build.26.1",
-	"description": "Fast, minimalist PDF reader and page editor built with Rust",
-	"homepage": "https://github.com/kelsoz/Folio-Flow",
-	"license": "MIT",
-	"architecture": {
-		"64bit": {
-			"url": "https://github.com/kelsoz/Folio-Flow/releases/download/v0.5.0-build.26.1/Folio-Flow-v0.5.0-build.26.1-Windows-x64.zip",
-			"hash": "7c22833e8de7fee74753895d4ae38c00fd5f9865596183624128ced132ace455"
-		}
-	},
-	"extract_dir": "Folio Flow",
-	"bin": [["Folio Flow.exe", "folio-flow"]],
-	"shortcuts": [["Folio Flow.exe", "Folio Flow"]],
-	"installer": {
-		"script": [
-			"$configDir = Join-Path $env:APPDATA 'Folio Flow'",
-			"if (-not (Test-Path -LiteralPath $persist_dir)) {",
-			"    New-Item -ItemType Directory -Path $persist_dir -Force | Out-Null",
-			"}",
-			"if (Test-Path -LiteralPath $configDir) {",
-			"    $item = Get-Item -LiteralPath $configDir -Force",
-			"    if ($item.Attributes -band [System.IO.FileAttributes]::ReparsePoint) {",
-			"        $target = [System.IO.Path]::GetFullPath(($item.Target | Select-Object -First 1))",
-			"        if ($target -ne [System.IO.Path]::GetFullPath($persist_dir)) {",
-			"            Remove-Item -LiteralPath $configDir -Force",
-			"            New-Item -ItemType Junction -Path $configDir -Target $persist_dir | Out-Null",
-			"        }",
-			"    } else {",
-			"        Get-ChildItem -LiteralPath $configDir -Force | ForEach-Object {",
-			"            Move-Item -LiteralPath $_.FullName -Destination $persist_dir -Force",
-			"        }",
-			"        Remove-Item -LiteralPath $configDir -Force",
-			"        New-Item -ItemType Junction -Path $configDir -Target $persist_dir | Out-Null",
-			"    }",
-			"} else {",
-			"    New-Item -ItemType Junction -Path $configDir -Target $persist_dir | Out-Null",
-			"}"
-		]
-	},
-	"checkver": {
-		"url": "https://api.github.com/repos/kelsoz/Folio-Flow/releases/latest",
-		"jsonpath": "$.tag_name",
-		"regex": "v([\\d.]+(?:-build\\.[\\d.]+)?)"
-	},
-	"autoupdate": {
-		"architecture": {
-			"64bit": {
-				"url": "https://github.com/kelsoz/Folio-Flow/releases/download/v$version/Folio-Flow-v$version-Windows-x64.zip",
-				"hash": {
-					"url": "$url.sha256"
-				}
-			}
-		}
-	}
+    "version": "0.5.0-build.27.1",
+    "description": "Fast, minimalist PDF reader and page editor built with Rust",
+    "homepage": "https://github.com/kelsoz/Folio-Flow",
+    "license": "MIT",
+    "architecture": {
+        "64bit": {
+            "url": "https://github.com/kelsoz/Folio-Flow/releases/download/v0.5.0-build.27.1/Folio-Flow-v0.5.0-build.27.1-Windows-x64.zip",
+            "hash": "f4a4c31fd6e90d0bb780784e4f7d3bff0f754ef14f4cd791d0db803abcd193c4"
+        }
+    },
+    "extract_dir": "Folio Flow",
+    "bin": [
+        [
+            "Folio Flow.exe",
+            "folio-flow"
+        ]
+    ],
+    "shortcuts": [
+        [
+            "Folio Flow.exe",
+            "Folio Flow"
+        ]
+    ],
+    "installer": {
+        "script": [
+            "$configDir = Join-Path $env:APPDATA 'Folio Flow'",
+            "if (-not (Test-Path -LiteralPath $persist_dir)) {",
+            "    New-Item -ItemType Directory -Path $persist_dir -Force | Out-Null",
+            "}",
+            "if (Test-Path -LiteralPath $configDir) {",
+            "    $item = Get-Item -LiteralPath $configDir -Force",
+            "    if ($item.Attributes -band [System.IO.FileAttributes]::ReparsePoint) {",
+            "        $target = [System.IO.Path]::GetFullPath(($item.Target | Select-Object -First 1))",
+            "        if ($target -ne [System.IO.Path]::GetFullPath($persist_dir)) {",
+            "            Remove-Item -LiteralPath $configDir -Force",
+            "            New-Item -ItemType Junction -Path $configDir -Target $persist_dir | Out-Null",
+            "        }",
+            "    } else {",
+            "        Get-ChildItem -LiteralPath $configDir -Force | ForEach-Object {",
+            "            Move-Item -LiteralPath $_.FullName -Destination $persist_dir -Force",
+            "        }",
+            "        Remove-Item -LiteralPath $configDir -Force",
+            "        New-Item -ItemType Junction -Path $configDir -Target $persist_dir | Out-Null",
+            "    }",
+            "} else {",
+            "    New-Item -ItemType Junction -Path $configDir -Target $persist_dir | Out-Null",
+            "}"
+        ]
+    },
+    "checkver": {
+        "url": "https://api.github.com/repos/kelsoz/Folio-Flow/releases/latest",
+        "jsonpath": "$.tag_name",
+        "regex": "v([\\d.]+(?:-build\\.[\\d.]+)?)"
+    },
+    "autoupdate": {
+        "architecture": {
+            "64bit": {
+                "url": "https://github.com/kelsoz/Folio-Flow/releases/download/v$version/Folio-Flow-v$version-Windows-x64.zip",
+                "hash": {
+                    "url": "$url.sha256"
+                }
+            }
+        }
+    }
 }
