@@ -1,13 +1,13 @@
 {
-    "version": "1.14.0",
+    "version": "1.15.2",
     "description": "LiteView 轻量看图：Rust 编写，离线、秒开，支持 GIF/APNG/WebP 逐帧查看与画图级编辑。",
     "homepage": "https://github.com/Lianzy-Baimiao/LiteView",
     "license": "MIT",
     "architecture": {
         "64bit": {
-            "url": "https://github.com/Lianzy-Baimiao/LiteView/releases/download/v1.14.0/LiteView-v1.14.0-windows-x64.zip",
-            "hash": "8e1228828b3aa87fa3ab821703584fec263bc539b0dd9fa82e91a2fe1356b6ff",
-            "extract_dir": "LiteView-v1.14.0-windows-x64"
+            "url": "https://github.com/Lianzy-Baimiao/LiteView/releases/download/v1.15.2/LiteView-v1.15.2-windows-x64.zip",
+            "hash": "912fe9e22d0cd36c0a7d2b248fb511f2497d7f7e4126d5eebd29999494a38bbc",
+            "extract_dir": "LiteView-v1.15.2-windows-x64"
         }
     },
     "bin": "LiteView.exe",
