@@ -20,8 +20,9 @@
         "Cache"
     ],
     "checkver": {
-        "github": "https://github.com/Piracola/Zen-Portable",
-        "regex": "tag/([\\d.]+[a-z]?)"
+      "github": "https://github.com/Piracola/Zen-Portable",
+      "jsonpath": "$.tag_name",
+      "regex": "([\\d.]+[a-z]?)"
     },
     "autoupdate": {
         "architecture": {
