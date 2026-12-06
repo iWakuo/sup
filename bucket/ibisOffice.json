@@ -1,0 +1,68 @@
+{
+	"version": "0.8.11",
+	"description": "The next-gen Office suite built with Rust & GPUI.",
+	"homepage": "https://github.com/ibisjp/ibis-office",
+	"license": "AGPL-3.0-only OR Commercial",
+	"notes": [
+		"ibisOffice is dual-licensed under AGPL-3.0-only and a commercial license.",
+		"AGPL-3.0: free to use, modify and distribute as open source; network services based on modified versions must also publish source.",
+		"Commercial license: required if you cannot meet AGPL-3.0 terms (e.g. embedding in a closed-source product/service).",
+		"See COMMERCIAL-LICENSE.md in the repository for details."
+	],
+	"architecture": {
+		"64bit": {
+			"url": "https://github.com/ibisjp/ibis-office/releases/download/v0.8.11/ibisOffice-0.8.11-Windows.zip",
+			"hash": "4827b79b2c9257469dfede9f5d5ac5c32abd29c2f4c3850ebbcc928366ac742e"
+		}
+	},
+	"extract_dir": "ibisOffice",
+	"bin": ["ibisOffice.exe", "ibisOffice-mcp.exe"],
+	"shortcuts": [["ibisOffice.exe", "ibisOffice"]],
+	"post_install": [
+		"$paths = @(",
+		"    @{ AppData = 'Local';    Name = 'ibisOffice' },",
+		"    @{ AppData = 'Roaming';  Name = 'ibisOffice' },",
+		"    @{ AppData = 'LocalLow'; Name = 'ibisOffice-shellext' }",
+		")",
+		"foreach ($p in $paths) {",
+		"    $userPath = Join-Path $env:USERPROFILE \"AppData\\$($p.AppData)\\$($p.Name)\"",
+		"    $scoopPath = Join-Path $persist_dir $p.AppData",
+		"    if (!(Test-Path $scoopPath)) { New-Item -ItemType Directory -Path $scoopPath -Force | Out-Null }",
+		"    if (Test-Path $userPath) {",
+		"        if ((Get-Item $userPath).LinkType -eq $null) {",
+		"            Get-ChildItem -Path $userPath -Force | Move-Item -Destination $scoopPath -Force -ErrorAction SilentlyContinue",
+		"            Remove-Item -Path $userPath -Force -Recurse -ErrorAction SilentlyContinue",
+		"        }",
+		"    }",
+		"    cmd /c mklink /J \"$userPath\" \"$scoopPath\" 2>$null",
+		"}"
+	],
+	"pre_uninstall": [
+		"$paths = @(",
+		"    'AppData\\Local\\ibisOffice',",
+		"    'AppData\\Roaming\\ibisOffice',",
+		"    'AppData\\LocalLow\\ibisOffice-shellext'",
+		")",
+		"foreach ($p in $paths) {",
+		"    $userPath = Join-Path $env:USERPROFILE $p",
+		"    if (Test-Path $userPath) {",
+		"        if ((Get-Item $userPath).LinkType -eq 'Junction') {",
+		"            cmd /c rmdir \"$userPath\" 2>$null",
+		"        }",
+		"    }",
+		"}"
+	],
+	"checkver": {
+		"github": "https://github.com/ibisjp/ibis-office"
+	},
+	"autoupdate": {
+		"architecture": {
+			"64bit": {
+				"url": "https://github.com/ibisjp/ibis-office/releases/download/v$version/ibisOffice-$version-Windows.zip"
+			}
+		},
+		"hash": {
+			"url": "https://github.com/ibisjp/ibis-office/releases/download/v$version/ibisOffice-$version-Windows.zip.sha256"
+		}
+	}
+}
