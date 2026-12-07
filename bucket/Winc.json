@@ -1,12 +1,12 @@
 {
-    "version": "0.2.441",
+    "version": "0.2.719",
     "description": "A lightweight, Rust-native code editor with built-in Git and Markdown preview.",
     "homepage": "https://github.com/DEEIX-AI/Winc",
     "license": "Apache-2.0",
     "architecture": {
         "64bit": {
-            "url": "https://github.com/DEEIX-AI/Winc/releases/download/v0.2.441/Winc-0.2.441-windows-x64.msi",
-            "hash": "d774690098589fb59b96aabb4067fc8b46a3da70243fbb92053357943da713c9"
+            "url": "https://github.com/DEEIX-AI/Winc/releases/download/v0.2.719/Winc-0.2.719-windows-x64.msi",
+            "hash": "86be017c8efc19e344e473a29efe4ee4eb13d6e6b810a2ca229d81984501a510"
         }
     },
     "pre_install": [
