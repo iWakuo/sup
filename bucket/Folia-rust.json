@@ -36,6 +36,16 @@
         "    New-Item -ItemType Junction -Path $roamingTarget -Target (Join-Path $persistRoot 'Roaming') -Force | Out-Null",
         "}"
     ],
+    "post_uninstall": [
+        "$localTarget = Join-Path $env:LOCALAPPDATA 'Folia-rust'",
+        "$roamingTarget = Join-Path $env:APPDATA 'Folia-rust'",
+        "foreach ($target in @($localTarget, $roamingTarget)) {",
+        "    $item = Get-Item -LiteralPath $target -Force -ErrorAction SilentlyContinue",
+        "    if ($item -and ($item.LinkType -eq 'Junction' -or $item.LinkType -eq 'SymbolicLink')) {",
+        "        Remove-Item -LiteralPath $target -Force",
+        "    }",
+        "}"
+    ],
     "checkver": "github",
     "autoupdate": {
         "url": "https://github.com/Techuouo520/Folia-rust/releases/download/v$version/folia-v$version-windows-x64.zip",
