@@ -1,0 +1,70 @@
+{
+	"version": "0.1.2",
+	"description": "一个应用，打开所有文档；AI 可以直接调用。用 Rust 写的开源桌面办公应用：文字、表格、演示、PDF、Markdown、代码与富文本，在同一条文件标签栏里打开、编辑、保存。同一个程序也是命令行工具，AI 代理可以直接调用它来读写文档。",
+	"homepage": "https://github.com/Jamailar/Weave-Office",
+	"license": "MIT",
+	"url": "https://github.com/Jamailar/Weave-Office/releases/download/v0.1.2/WeaveOffice-0.1.2-windows-x64-setup.exe",
+	"hash": "6f057592f6099a13ac2f56c56e1b9202c4194610278b4ee070f0169174ac93a8",
+	"installer": {
+		"script": [
+			"if (-not (Test-Path \"$dir\\weave-office.exe\")) {",
+			"    Start-Process -FilePath \"$dir\\WeaveOffice-0.1.2-windows-x64-setup.exe\" -ArgumentList '/S', \"/D=$dir\" -Wait",
+			"    Remove-Item \"$dir\\WeaveOffice-0.1.2-windows-x64-setup.exe\" -Force -ErrorAction SilentlyContinue",
+			"    Remove-Item -Path (Join-Path $dir '$PLUGINSDIR') -Recurse -Force -ErrorAction SilentlyContinue",
+			"    Remove-Item \"$dir\\Uninstall.exe\" -Force -ErrorAction SilentlyContinue",
+			"}"
+		]
+	},
+	"post_install": [
+		"$appConfigDir = Join-Path $env:LOCALAPPDATA 'Temp\\Library\\Application Support\\Weave Office'",
+		"$persistConfigDir = $persist_dir",
+		"",
+		"if (-not (Test-Path $persistConfigDir)) {",
+		"    New-Item -Path $persistConfigDir -ItemType Directory -Force | Out-Null",
+		"}",
+		"",
+		"if (Test-Path $appConfigDir) {",
+		"    $item = Get-Item $appConfigDir -Force",
+		"    if ($item.Attributes -band [IO.FileAttributes]::ReparsePoint) {",
+		"        cmd /c rmdir \"$appConfigDir\" 2>$null",
+		"    } else {",
+		"        Get-ChildItem -Path $appConfigDir -Force | ForEach-Object {",
+		"            $dest = Join-Path $persistConfigDir $_.Name",
+		"            if (-not (Test-Path $dest)) {",
+		"                Move-Item -Path $_.FullName -Destination $dest -Force",
+		"            }",
+		"        }",
+		"        Remove-Item -Path $appConfigDir -Recurse -Force -ErrorAction SilentlyContinue",
+		"    }",
+		"}",
+		"",
+		"$parent = Split-Path $appConfigDir -Parent",
+		"if (-not (Test-Path $parent)) {",
+		"    New-Item -Path $parent -ItemType Directory -Force | Out-Null",
+		"}",
+		"New-Item -Path $appConfigDir -ItemType Junction -Value $persistConfigDir | Out-Null"
+	],
+	"uninstaller": {
+		"script": [
+			"$appConfigDir = Join-Path $env:LOCALAPPDATA 'Temp\\Library\\Application Support\\Weave Office'",
+			"if (Test-Path $appConfigDir) {",
+			"    $item = Get-Item $appConfigDir -Force",
+			"    if ($item.Attributes -band [IO.FileAttributes]::ReparsePoint) {",
+			"        cmd /c rmdir \"$appConfigDir\" 2>$null",
+			"    }",
+			"}",
+			"$parent = Split-Path $appConfigDir -Parent",
+			"if ((Test-Path $parent) -and -not (Get-ChildItem -Path $parent -Force -ErrorAction SilentlyContinue | Select-Object -First 1)) {",
+			"    Remove-Item -Path $parent -Force -ErrorAction SilentlyContinue",
+			"}"
+		]
+	},
+	"bin": "weave-office.exe",
+	"shortcuts": [["weave-office.exe", "Weave Office"]],
+	"checkver": {
+		"github": "https://github.com/Jamailar/Weave-Office"
+	},
+	"autoupdate": {
+		"url": "https://github.com/Jamailar/Weave-Office/releases/download/v$version/WeaveOffice-$version-windows-x64-setup.exe"
+	}
+}
