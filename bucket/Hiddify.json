@@ -15,16 +15,10 @@
     },
     "extract_dir": "Hiddify",
     "bin": [
-        [
-            "HiddifyCore.exe",
-            "HiddifyCore"
-        ]
+        ["app\\HiddifyCore.exe", "HiddifyCore"]
     ],
     "shortcuts": [
-        [
-            "Hiddify.exe",
-            "Hiddify"
-        ]
+        ["app\\Hiddify.exe", "Hiddify"]
     ],
     "persist": "hiddify_portable_data",
     "checkver": {
