@@ -48,6 +48,18 @@
             "}"
         ]
     },
+    "post_uninstall": [
+        "$configDir = Join-Path $env:APPDATA 'Folio Flow'",
+        "if (Test-Path -LiteralPath $configDir) {",
+        "    $item = Get-Item -LiteralPath $configDir -Force",
+        "    if ($item.Attributes -band [System.IO.FileAttributes]::ReparsePoint) {",
+        "        $target = [System.IO.Path]::GetFullPath(($item.Target | Select-Object -First 1))",
+        "        if ($target -eq [System.IO.Path]::GetFullPath($persist_dir)) {",
+        "            Remove-Item -LiteralPath $configDir -Force",
+        "        }",
+        "    }",
+        "}"
+    ],
     "checkver": {
         "url": "https://api.github.com/repos/kelsoz/Folio-Flow/releases/latest",
         "jsonpath": "$.tag_name",
