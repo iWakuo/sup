@@ -30,6 +30,15 @@
         "}",
         "New-Item -ItemType Junction -Path $breezeData -Target $persistData | Out-Null"
     ],
+    "post_uninstall": [
+        "$breezeData = Join-Path $env:USERPROFILE '.breeze-shell'",
+        "if (Test-Path $breezeData) {",
+        "    $item = Get-Item $breezeData -Force",
+        "    if ($item.LinkType -eq 'Junction' -or $item.LinkType -eq 'SymbolicLink') {",
+        "        Remove-Item -LiteralPath $breezeData -Force",
+        "    }",
+        "}"
+    ],
     "checkver": {
         "github": "https://github.com/std-microblock/breeze-shell"
     },
