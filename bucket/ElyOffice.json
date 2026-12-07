@@ -1,16 +1,16 @@
 {
-    "version": "0.1.18",
+    "version": "0.1.20",
     "description": "Ely Office: offline-first desktop apps in Rust and GPUI",
     "homepage": "https://office.elygpui.com",
     "license": "MIT",
     "checkver": {
         "github": "https://github.com/ELY-Open-Source/ElyOffice"
     },
-    "url": "https://github.com/ELY-Open-Source/ElyOffice/releases/download/v0.1.18/ElyOffice-0.1.18-windows-x86_64-setup.exe",
+    "url": "https://github.com/ELY-Open-Source/ElyOffice/releases/download/v0.1.20/ElyOffice-0.1.20-windows-x86_64-setup.exe",
     "autoupdate": {
         "url": "https://github.com/ELY-Open-Source/ElyOffice/releases/download/v$version/ElyOffice-$version-windows-x86_64-setup.exe"
     },
-    "hash": "sha256:ca923097ce4aa12a40d8a31cdffbc2f072bd75c1adf3ff1e0ec7cefb86460967",
+    "hash": "dab09f442eb7515ddc4ee49b4fbdb3de5afc8c70f3e57463deddd0ece67e1e43",
     "env_set": {
         "ELY_LOK_DIR": "$dir\\program"
     },
@@ -24,13 +24,48 @@
         "ely-tree.exe"
     ],
     "shortcuts": [
-        ["ely-doc.vbs",   "Ely Office - Doc",   "", "ely-doc.ico"],
-        ["ely-mail.vbs",  "Ely Office - Mail",  "", "ely-mail.ico"],
-        ["ely-mark.vbs",  "Ely Office - Mark",  "", "ely-mark.ico"],
-        ["ely-pdf.vbs",   "Ely Office - PDF",   "", "ely-pdf.ico"],
-        ["ely-show.vbs",  "Ely Office - Show",  "", "ely-show.ico"],
-        ["ely-table.vbs", "Ely Office - Table", "", "ely-table.ico"],
-        ["ely-tree.vbs",  "Ely Office - Tree",  "", "ely-tree.ico"]
+        [
+            "ely-doc.vbs",
+            "Ely Office - Doc",
+            "",
+            "ely-doc.ico"
+        ],
+        [
+            "ely-mail.vbs",
+            "Ely Office - Mail",
+            "",
+            "ely-mail.ico"
+        ],
+        [
+            "ely-mark.vbs",
+            "Ely Office - Mark",
+            "",
+            "ely-mark.ico"
+        ],
+        [
+            "ely-pdf.vbs",
+            "Ely Office - PDF",
+            "",
+            "ely-pdf.ico"
+        ],
+        [
+            "ely-show.vbs",
+            "Ely Office - Show",
+            "",
+            "ely-show.ico"
+        ],
+        [
+            "ely-table.vbs",
+            "Ely Office - Table",
+            "",
+            "ely-table.ico"
+        ],
+        [
+            "ely-tree.vbs",
+            "Ely Office - Tree",
+            "",
+            "ely-tree.ico"
+        ]
     ],
     "pre_install": [
         "Expand-7zipArchive (Get-ChildItem \"$dir\\*.exe\" | Select-Object -First 1).FullName \"$dir\\_extract\" -Switches '-xr!$PLUGINSDIR -xr!$_12_ -xr!uninstall.exe'",
@@ -109,9 +144,7 @@
         "    }",
         "}"
     ],
-    "post_uninstall": [
-        "[Environment]::SetEnvironmentVariable('ELY_LOK_DIR', $null, 'User')"
-    ],
+    "post_uninstall": "[Environment]::SetEnvironmentVariable('ELY_LOK_DIR', $null, 'User')",
     "notes": [
         "Ely Office 是 Rust + GPUI 的离线办公套件（Doc / Mail / Mark / PDF / Show / Table / Tree 七个应用），官方只有 NSIS 安装包，pre_install 用 7z 解包为便携。",
         "文档引擎为 LibreOfficeKit（随包 program 目录），应用需要环境变量 ELY_LOK_DIR 指向 <安装目录>\\program。pre_install 为每个应用生成 ely-<应用>.vbs 启动器（每次启动自行设置 ELY_LOK_DIR，wscript 静默无黑窗），shortcuts 指向 vbs 并带应用 ico 图标；命令行用 ely-doc 等（shim + env_set）。",
