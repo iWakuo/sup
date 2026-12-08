@@ -1,21 +1,26 @@
 {
-	"version": "0.2.1",
-	"description": "Gode - 面向 macOS、Windows 和 Linux 的原生代码编辑器。用 Go 和 MyGo 构建，不使用 WebView。在同一个工作台里编辑代码、查看 Git 变更、运行终端。",
-	"homepage": "https://github.com/pizixi/gode",
-	"license": "GPL-3.0",
-	"url": "https://github.com/pizixi/gode/releases/download/v0.2.1/gode-0.2.1-windows-amd64.zip",
-	"hash": "0286639aef675dc892f01c1258c8e8146ec142999717ec5b49d327077983120e",
-	"bin": "gode.exe",
-	"shortcuts": [["gode.exe", "Gode"]],
-	"env_set": {
-		"GODE_HOME": "$persist_dir"
-	},
-	"checkver": "github",
-	"autoupdate": {
-		"url": "https://github.com/pizixi/gode/releases/download/v$version/gode-$version-windows-amd64.zip",
-		"hash": {
-			"url": "https://github.com/pizixi/gode/releases/download/v$version/SHA256SUMS.txt",
-			"regex": "$sha256\\s+$basename"
-		}
-	}
+    "version": "0.2.2",
+    "description": "Gode - 面向 macOS、Windows 和 Linux 的原生代码编辑器。用 Go 和 MyGo 构建，不使用 WebView。在同一个工作台里编辑代码、查看 Git 变更、运行终端。",
+    "homepage": "https://github.com/pizixi/gode",
+    "license": "GPL-3.0",
+    "url": "https://github.com/pizixi/gode/releases/download/v0.2.2/gode-0.2.2-windows-amd64.zip",
+    "hash": "35ce28085fcfcae2c37d4e988c23d8042c9d67dd7ed7feb60ddcca170d8fbaf4",
+    "bin": "gode.exe",
+    "shortcuts": [
+        [
+            "gode.exe",
+            "Gode"
+        ]
+    ],
+    "env_set": {
+        "GODE_HOME": "$persist_dir"
+    },
+    "checkver": "github",
+    "autoupdate": {
+        "url": "https://github.com/pizixi/gode/releases/download/v$version/gode-$version-windows-amd64.zip",
+        "hash": {
+            "url": "https://github.com/pizixi/gode/releases/download/v$version/SHA256SUMS.txt",
+            "regex": "$sha256\\s+$basename"
+        }
+    }
 }
