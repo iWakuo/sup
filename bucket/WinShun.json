@@ -1,5 +1,5 @@
 {
-    "version": "0.75.0",
+    "version": "0.76.0",
     "description": "免费开源的 Windows 快速搜索启动器：拼音秒搜文件、Word/Excel/PDF 全文搜索、剪贴板历史、任务栏搜索框、插件与 MCP 服务器。Everything / Listary 替代品。",
     "homepage": "https://github.com/LingCore/WinShun",
     "license": "MIT",
@@ -9,8 +9,8 @@
     ],
     "architecture": {
         "64bit": {
-            "url": "https://github.com/LingCore/WinShun/releases/download/v0.75.0/WinShun-0.75.0-x64-portable.zip",
-            "hash": "5e196a06654a71bec37124e8831b5265ffa0f878a211b5d26b80c2f8726ea62b"
+            "url": "https://github.com/LingCore/WinShun/releases/download/v0.76.0/WinShun-0.76.0-x64-portable.zip",
+            "hash": "6e8b3674bfa7b1162dc97ca9e5d555e73c0efa1eec1de0cd9b40ef3e96a1fbcd"
         }
     },
     "extract_dir": "WinShun",
