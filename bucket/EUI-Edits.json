@@ -1,17 +1,20 @@
 {
-    "version": "0.2.4",
+    "version": "0.3.0",
     "description": "原生 Windows 记事本，支持实时 Markdown 编辑。",
     "homepage": "https://github.com/fclx512/EUI-Edits",
     "license": "Unknown",
     "architecture": {
         "64bit": {
-            "url": "https://github.com/fclx512/EUI-Edits/releases/download/neoeditor-v0.2.4/EUI-Edits-0.2.4-windows-x64.exe",
-            "hash": ""
+            "url": "https://github.com/fclx512/EUI-Edits/releases/download/neoeditor-v0.3.0/EUI-Edits-0.3.0-windows-x64.exe",
+            "hash": "7b9b37cc96d405b1efe66333dfa7efd735725534f0c96f4f73c549f6a73a8f26"
         }
     },
     "bin": "EUI-Edits-0.2.4-windows-x64.exe",
     "shortcuts": [
-        [ "EUI-Edits-0.2.4-windows-x64.exe", "EUI-Edits" ]
+        [
+            "EUI-Edits-0.2.4-windows-x64.exe",
+            "EUI-Edits"
+        ]
     ],
     "post_install": [
         "# 目标数据目录（用户级 AppData）",
@@ -38,9 +41,7 @@
         "# 创建目录联接：EUI-Edits 读写 AppData\\EUI-Edits 时，实际落在 persist 中",
         "New-Item -ItemType Junction -Path $target -Target $persist | Out-Null"
     ],
-    "post_uninstall": [
-        "Remove-Item -Path \"$env:APPDATA\\EUI-Edits\" -Force -Recurse -ErrorAction SilentlyContinue"
-    ],
+    "post_uninstall": "Remove-Item -Path \"$env:APPDATA\\EUI-Edits\" -Force -Recurse -ErrorAction SilentlyContinue",
     "checkver": {
         "github": "https://github.com/fclx512/EUI-Edits",
         "regex": "neoeditor-v([\\d.]+)"
