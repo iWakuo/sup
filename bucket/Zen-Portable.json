@@ -1,59 +1,72 @@
 {
-	"version": "1.25.1b",
-	"description": "Zen Browser 便携版，基于 Firefox，数据随目录携带，不写注册表。",
-	"homepage": "https://github.com/Piracola/Zen-Portable",
-	"license": "MIT",
-	"architecture": {
-		"64bit": {
-			"url": "https://github.com/Piracola/Zen-Portable/releases/download/1.25.1b/Zen_1.25.1b.7z",
-			"hash": "ff7bc29e37f67e3863ee5c277d9dfee0b40a46771cdd812f249d4b13d12d39f5"
-		}
-	},
-	"bin": [["Zen\\zen.exe", "zen"]],
-	"shortcuts": [["Zen\\zen.exe", "Zen Browser"]],
-	"persist": ["Profiles", "Cache"],
-	"post_install": [
-		"$exe = \"$dir\\Zen\\zen.exe\"",
-		"if (Test-Path $exe) {",
-		"    $appName = \"ZenBrowser\"",
-		"    $openCmd = '\"' + $exe + '\" \"%1\"'",
-		"    $regBase = \"HKCU:\\Software\\Clients\\StartMenuInternet\\$appName\"",
-		"    New-Item -Path $regBase -Force | Out-Null",
-		"    Set-ItemProperty -Path $regBase -Name \"(Default)\" -Value \"Zen Browser\" -Force",
-		"    New-Item -Path \"$regBase\\shell\\open\\command\" -Force | Out-Null",
-		"    Set-ItemProperty -Path \"$regBase\\shell\\open\\command\" -Name \"(Default)\" -Value $openCmd -Force",
-		"    New-Item -Path \"$regBase\\Capabilities\" -Force | Out-Null",
-		"    Set-ItemProperty -Path \"$regBase\\Capabilities\" -Name \"ApplicationName\" -Value \"Zen Browser\" -Force",
-		"    New-Item -Path \"$regBase\\Capabilities\\URLAssociations\" -Force | Out-Null",
-		"    Set-ItemProperty -Path \"$regBase\\Capabilities\\URLAssociations\" -Name \"http\" -Value $appName -Force",
-		"    Set-ItemProperty -Path \"$regBase\\Capabilities\\URLAssociations\" -Name \"https\" -Value $appName -Force",
-		"    New-Item -Path \"HKCU:\\Software\\Classes\\$appName\\shell\\open\\command\" -Force | Out-Null",
-		"    Set-ItemProperty -Path \"HKCU:\\Software\\Classes\\$appName\\shell\\open\\command\" -Name \"(Default)\" -Value $openCmd -Force",
-		"    New-Item -Path \"HKCU:\\Software\\RegisteredApplications\" -Force | Out-Null",
-		"    Set-ItemProperty -Path \"HKCU:\\Software\\RegisteredApplications\" -Name \"Zen Browser\" -Value \"Software\\Clients\\StartMenuInternet\\$appName\\Capabilities\" -Force",
-		"}"
-	],
-	"uninstaller": {
-		"script": [
-			"Remove-Item -Path \"HKCU:\\Software\\Clients\\StartMenuInternet\\ZenBrowser\" -Recurse -Force -ErrorAction SilentlyContinue",
-			"Remove-Item -Path \"HKCU:\\Software\\Classes\\ZenBrowser\" -Recurse -Force -ErrorAction SilentlyContinue",
-			"Remove-ItemProperty -Path \"HKCU:\\Software\\RegisteredApplications\" -Name \"Zen Browser\" -Force -ErrorAction SilentlyContinue"
-		]
-	},
-	"checkver": {
-		"github": "https://github.com/Piracola/Zen-Portable",
-		"jsonpath": "$.tag_name",
-		"regex": "([\\d.]+[a-z]?)"
-	},
-	"autoupdate": {
-		"architecture": {
-			"64bit": {
-				"url": "https://github.com/Piracola/Zen-Portable/releases/download/$version/Zen_$version.7z"
-			}
-		},
-		"hash": {
-			"url": "https://github.com/Piracola/Zen-Portable/releases/download/$version/Zen_$version.7z.sha256",
-			"regex": "^([a-fA-F0-9]{64})"
-		}
-	}
+    "version": "1.26b",
+    "description": "Zen Browser 便携版，基于 Firefox，数据随目录携带，不写注册表。",
+    "homepage": "https://github.com/Piracola/Zen-Portable",
+    "license": "MIT",
+    "architecture": {
+        "64bit": {
+            "url": "https://github.com/Piracola/Zen-Portable/releases/download/1.26b/Zen_1.26b.7z",
+            "hash": "b3c4640632407aa51a2e0e4e57c23a77fc0b354660b8dbd1b111be608dfd9566"
+        }
+    },
+    "bin": [
+        [
+            "Zen\\zen.exe",
+            "zen"
+        ]
+    ],
+    "shortcuts": [
+        [
+            "Zen\\zen.exe",
+            "Zen Browser"
+        ]
+    ],
+    "persist": [
+        "Profiles",
+        "Cache"
+    ],
+    "post_install": [
+        "$exe = \"$dir\\Zen\\zen.exe\"",
+        "if (Test-Path $exe) {",
+        "    $appName = \"ZenBrowser\"",
+        "    $openCmd = '\"' + $exe + '\" \"%1\"'",
+        "    $regBase = \"HKCU:\\Software\\Clients\\StartMenuInternet\\$appName\"",
+        "    New-Item -Path $regBase -Force | Out-Null",
+        "    Set-ItemProperty -Path $regBase -Name \"(Default)\" -Value \"Zen Browser\" -Force",
+        "    New-Item -Path \"$regBase\\shell\\open\\command\" -Force | Out-Null",
+        "    Set-ItemProperty -Path \"$regBase\\shell\\open\\command\" -Name \"(Default)\" -Value $openCmd -Force",
+        "    New-Item -Path \"$regBase\\Capabilities\" -Force | Out-Null",
+        "    Set-ItemProperty -Path \"$regBase\\Capabilities\" -Name \"ApplicationName\" -Value \"Zen Browser\" -Force",
+        "    New-Item -Path \"$regBase\\Capabilities\\URLAssociations\" -Force | Out-Null",
+        "    Set-ItemProperty -Path \"$regBase\\Capabilities\\URLAssociations\" -Name \"http\" -Value $appName -Force",
+        "    Set-ItemProperty -Path \"$regBase\\Capabilities\\URLAssociations\" -Name \"https\" -Value $appName -Force",
+        "    New-Item -Path \"HKCU:\\Software\\Classes\\$appName\\shell\\open\\command\" -Force | Out-Null",
+        "    Set-ItemProperty -Path \"HKCU:\\Software\\Classes\\$appName\\shell\\open\\command\" -Name \"(Default)\" -Value $openCmd -Force",
+        "    New-Item -Path \"HKCU:\\Software\\RegisteredApplications\" -Force | Out-Null",
+        "    Set-ItemProperty -Path \"HKCU:\\Software\\RegisteredApplications\" -Name \"Zen Browser\" -Value \"Software\\Clients\\StartMenuInternet\\$appName\\Capabilities\" -Force",
+        "}"
+    ],
+    "uninstaller": {
+        "script": [
+            "Remove-Item -Path \"HKCU:\\Software\\Clients\\StartMenuInternet\\ZenBrowser\" -Recurse -Force -ErrorAction SilentlyContinue",
+            "Remove-Item -Path \"HKCU:\\Software\\Classes\\ZenBrowser\" -Recurse -Force -ErrorAction SilentlyContinue",
+            "Remove-ItemProperty -Path \"HKCU:\\Software\\RegisteredApplications\" -Name \"Zen Browser\" -Force -ErrorAction SilentlyContinue"
+        ]
+    },
+    "checkver": {
+        "github": "https://github.com/Piracola/Zen-Portable",
+        "jsonpath": "$.tag_name",
+        "regex": "([\\d.]+[a-z]?)"
+    },
+    "autoupdate": {
+        "architecture": {
+            "64bit": {
+                "url": "https://github.com/Piracola/Zen-Portable/releases/download/$version/Zen_$version.7z"
+            }
+        },
+        "hash": {
+            "url": "https://github.com/Piracola/Zen-Portable/releases/download/$version/Zen_$version.7z.sha256",
+            "regex": "^([a-fA-F0-9]{64})"
+        }
+    }
 }
