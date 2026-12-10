@@ -1,5 +1,5 @@
 {
-    "version": "0.35.2",
+    "version": "0.35.3",
     "description": "DeepSeek Harness Desktop (Tauri community build) by dsh-tauri",
     "homepage": "https://github.com/dsh-tauri/deepseek-harness-desktop",
     "license": "Freeware",
@@ -12,8 +12,8 @@
     ],
     "architecture": {
         "64bit": {
-            "url": "https://github.com/dsh-tauri/deepseek-harness-desktop/releases/download/v0.35.2/Deepseek.Harness.Desktop_0.35.2_x64-setup.exe",
-            "hash": "24600b49aa590d3ed76d843a578b427ece1d4af9c52d5634fed72e98bdd56187"
+            "url": "https://github.com/dsh-tauri/deepseek-harness-desktop/releases/download/v0.35.3/Deepseek.Harness.Desktop_0.35.3_x64-setup.exe",
+            "hash": "23868c41d8a7bc07417da66d1030b63c21278a5e2de43bc100f0e2d6cf969d67"
         }
     },
     "installer": {
