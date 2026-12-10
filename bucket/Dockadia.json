@@ -1,12 +1,12 @@
 {
-    "version": "0.1.10",
+    "version": "0.1.11",
     "description": "Dockadia is an independent Windows taskbar customization app with switchable themes and interactive scene materials.",
     "homepage": "https://github.com/Bitterpith/Dockadia",
     "license": "MIT",
     "architecture": {
         "64bit": {
-            "url": "https://github.com/Bitterpith/Dockadia/releases/download/v0.1.10/Dockadia-v0.1.10-Windows11-x64-Portable.zip",
-            "hash": "9577897095f00e49ae62377cacf779237ea7a1aef0b7c6515b8a886d671ab1a6",
+            "url": "https://github.com/Bitterpith/Dockadia/releases/download/v0.1.11/Dockadia-v0.1.11-Windows11-x64-Portable.zip",
+            "hash": "1b1473a1cc71b7b48343eeb23820ea98d3da276656c176d8465e16c30f0f5f90",
             "extract_dir": "Dockadia"
         }
     },
