@@ -1,10 +1,10 @@
 {
-    "version": "0.2.3",
+    "version": "0.2.4",
     "description": "Gode - 面向 macOS、Windows 和 Linux 的原生代码编辑器。用 Go 和 MyGo 构建，不使用 WebView。在同一个工作台里编辑代码、查看 Git 变更、运行终端。",
     "homepage": "https://github.com/pizixi/gode",
     "license": "GPL-3.0",
-    "url": "https://github.com/pizixi/gode/releases/download/v0.2.3/gode-0.2.3-windows-amd64.zip",
-    "hash": "fdfce08313523ace23f1aef5520b2c776387fa11ce03395b80bc6e4986d31639",
+    "url": "https://github.com/pizixi/gode/releases/download/v0.2.4/gode-0.2.4-windows-amd64.zip",
+    "hash": "b4f0716aba14fa48fec8317512a6b690fca7b9e1d5048f5ffa549b17eff30c04",
     "bin": "gode.exe",
     "shortcuts": [
         [
