@@ -1,0 +1,49 @@
+{
+	"version": "2.1.5",
+	"description": "Real-time tray battery monitor for 2.4G & Bluetooth mice, keyboards, headsets & controllers",
+	"homepage": "https://github.com/s0ng1v/Octans",
+	"license": "Freeware",
+	"url": "https://github.com/s0ng1v/Octans/releases/download/v2.1.5/Octans-Setup-v2.1.5.exe",
+	"hash": "53C3E91D36786EF42FEE7F0ACF98BA956592AC44DF4B122E6845B09A5FEDDA19",
+	"innosetup": true,
+	"shortcuts": [["Octans.exe", "Octans"]],
+	"post_install": [
+		"$configDir = \"$env:APPDATA\\Octans\"",
+		"if (Test-Path $configDir) {",
+		"    $item = Get-Item $configDir -Force",
+		"    if ($item.LinkType -eq 'Junction') {",
+		"        Remove-Item $configDir -Force",
+		"    } else {",
+		"        if (-not (Test-Path $persist_dir)) {",
+		"            Move-Item -Path $configDir -Destination $persist_dir -Force",
+		"        } else {",
+		"            Get-ChildItem -Path $configDir -Force -Recurse | ForEach-Object {",
+		"                $rel = $_.FullName.Substring($configDir.Length).TrimStart('\\')",
+		"                $dest = Join-Path $persist_dir $rel",
+		"                if ($_.PSIsContainer) { New-Item -ItemType Directory -Path $dest -Force | Out-Null }",
+		"                else { Copy-Item -Path $_.FullName -Destination $dest -Force }",
+		"            }",
+		"            Remove-Item $configDir -Recurse -Force",
+		"        }",
+		"    }",
+		"}",
+		"if (-not (Test-Path $persist_dir)) { New-Item -ItemType Directory -Path $persist_dir -Force | Out-Null }",
+		"New-Item -ItemType Junction -Path $configDir -Target $persist_dir | Out-Null"
+	],
+	"bin": "Octans.exe",
+	"uninstaller": {
+		"script": [
+			"$configDir = \"$env:APPDATA\\Octans\"",
+			"if ((Test-Path $configDir) -and ((Get-Item $configDir -Force).LinkType -eq 'Junction')) { Remove-Item $configDir -Force }"
+		]
+	},
+	"checkver": {
+		"github": "https://github.com/s0ng1v/Octans"
+	},
+	"autoupdate": {
+		"url": "https://github.com/s0ng1v/Octans/releases/download/v$version/Octans-Setup-v$version.exe",
+		"hash": {
+			"url": "$baseurl/Octans-Setup-v$version.exe.sha256"
+		}
+	}
+}
