@@ -1,0 +1,37 @@
+{
+	"version": "0.3.15",
+	"description": "The ultra fast download utility - rewritten in Rust",
+	"homepage": "https://github.com/balovess/aria2_rust",
+	"license": "GPL-3.0-or-later",
+	"notes": [
+		"aria2-rust is now installed!",
+		"",
+		"Quick start:",
+		"  aria2c http://example.com/file.zip",
+		"",
+		"For more options:",
+		"  aria2c --help"
+	],
+	"architecture": {
+		"64bit": {
+			"url": "https://github.com/balovess/aria2_rust/releases/download/v0.3.15/aria2-x86_64-windows-full.zip",
+			"hash": "1cd71eb858ec3e2cbd56d425d38485734645ce212a8f320ca8bfdcbd7d59c80f"
+		}
+	},
+	"bin": [["aria2c.exe", "aria2c"]],
+	"persist": [".aria2", "downloads"],
+	"checkver": {
+		"github": "https://github.com/balovess/aria2_rust"
+	},
+	"autoupdate": {
+		"architecture": {
+			"64bit": {
+				"url": "https://github.com/balovess/aria2_rust/releases/download/v$version/aria2-x86_64-windows-full.zip"
+			}
+		},
+		"hash": {
+			"url": "$url.sha256",
+			"regex": "(?i)$sha256"
+		}
+	}
+}
