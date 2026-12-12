@@ -1,0 +1,19 @@
+{
+	"version": "0.5.0",
+	"description": "Windows 11 tray tool in pure Go: offline OCR (OneOCR from Snipping Tool), selection/screenshot translation and a clipboard history panel.",
+	"homepage": "https://github.com/Aliothmoon/SnipGlyph",
+	"license": "MIT",
+	"url": "https://github.com/Aliothmoon/SnipGlyph/releases/download/v0.5.0/SnipGlyph-v0.5.0-windows-amd64-portable.zip",
+	"hash": "5a92955fef4b2102a76d6959b84ef600add34355a2cb16201ce7fe78f156a0f2",
+	"bin": "snipglyph.exe",
+	"shortcuts": [["snipglyph.exe", "SnipGlyph"]],
+	"persist": ["data", "oneocr"],
+	"checkver": "github",
+	"autoupdate": {
+		"url": "https://github.com/Aliothmoon/SnipGlyph/releases/download/v$version/SnipGlyph-v$version-windows-amd64-portable.zip"
+	},
+	"notes": [
+		"OneOCR 查找顺序：ocr.dir / SNIPGLYPH_ONEOCR_DIR → 程序同目录 oneocr\\（放置 oneocr.dll、oneocr.onemodel、onnxruntime.dll）→ 系统已安装的 Windows 11 截图工具。建议放在纯 ASCII 路径下。",
+		"便携模式：传参 --portable、设置 SNIPGLYPH_PORTABLE=1，或在 snipglyph.exe 同目录放一个名为 portable 的空文件，所有数据保存在 data\\（API 密钥采用 Windows DPAPI 绑定用户/机器加密）。"
+	]
+}
