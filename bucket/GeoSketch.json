@@ -1,0 +1,65 @@
+{
+	"version": "0.3.7",
+	"description": "GeoSketch — 为数学讲义而生的几何画板",
+	"homepage": "https://github.com/Allen-Lofy/GeoSketch",
+	"license": "Freeware",
+	"url": "https://github.com/Allen-Lofy/GeoSketch/releases/download/v0.3.7/GeoSketch-Windows-0.3.7.zip",
+	"hash": "",
+	"extract_dir": "GeoSketch",
+	"bin": "GeoSketch.exe",
+	"shortcuts": [["GeoSketch.exe", "GeoSketch"]],
+	"pre_install": [
+		"$target = Join-Path $env:LOCALAPPDATA 'GeoSketch'",
+		"$persist = $persist_dir",
+		"if (!(Test-Path $persist)) { New-Item -ItemType Directory -Path $persist -Force | Out-Null }",
+		"$item = Get-Item $target -Force -ErrorAction SilentlyContinue",
+		"if ($item) {",
+		"    $linked = ($item.LinkType -eq 'Junction') -and ($item.Target -contains $persist)",
+		"    if (-not $linked) {",
+		"        Copy-Item -Path (Join-Path $target '*') -Destination $persist -Recurse -Force -ErrorAction SilentlyContinue",
+		"        if ($item.LinkType -eq 'Junction' -or $item.LinkType -eq 'SymbolicLink') {",
+		"            Remove-Item -Path $target -Force",
+		"        } else {",
+		"            Remove-Item -Path $target -Recurse -Force",
+		"        }",
+		"    }",
+		"}",
+		"if (!(Get-Item $target -Force -ErrorAction SilentlyContinue)) {",
+		"    New-Item -ItemType Junction -Path $target -Target $persist | Out-Null",
+		"}"
+	],
+	"post_install": [
+		"$target = Join-Path $env:LOCALAPPDATA 'GeoSketch'",
+		"$persist = $persist_dir",
+		"if (!(Test-Path $persist)) { New-Item -ItemType Directory -Path $persist -Force | Out-Null }",
+		"$item = Get-Item $target -Force -ErrorAction SilentlyContinue",
+		"if ($item) {",
+		"    $linked = ($item.LinkType -eq 'Junction') -and ($item.Target -contains $persist)",
+		"    if (-not $linked) {",
+		"        Copy-Item -Path (Join-Path $target '*') -Destination $persist -Recurse -Force -ErrorAction SilentlyContinue",
+		"        if ($item.LinkType -eq 'Junction' -or $item.LinkType -eq 'SymbolicLink') {",
+		"            Remove-Item -Path $target -Force",
+		"        } else {",
+		"            Remove-Item -Path $target -Recurse -Force",
+		"        }",
+		"        New-Item -ItemType Junction -Path $target -Target $persist | Out-Null",
+		"    }",
+		"} else {",
+		"    New-Item -ItemType Junction -Path $target -Target $persist | Out-Null",
+		"}"
+	],
+	"uninstaller": {
+		"script": [
+			"$target = Join-Path $env:LOCALAPPDATA 'GeoSketch'",
+			"$persist = $persist_dir",
+			"$item = Get-Item $target -Force -ErrorAction SilentlyContinue",
+			"if ($item -and (($item.LinkType -eq 'Junction') -or ($item.LinkType -eq 'SymbolicLink')) -and ($item.Target -contains $persist)) {",
+			"    Remove-Item -Path $target -Force",
+			"}"
+		]
+	},
+	"checkver": "github",
+	"autoupdate": {
+		"url": "https://github.com/Allen-Lofy/GeoSketch/releases/download/v$version/GeoSketch-Windows-$version.zip"
+	}
+}
