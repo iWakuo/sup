@@ -1,0 +1,55 @@
+{
+	"version": "0.5.2",
+	"description": "A download manager with browser integration, CLI, MCP server, and native messaging host.",
+	"homepage": "https://github.com/anefzaoui/misterdownloadmanager",
+	"license": "Unknown",
+	"architecture": {
+		"64bit": {
+			"url": "https://github.com/anefzaoui/misterdownloadmanager/releases/download/v0.5.2/MisterDownloadManager-0.5.2-setup.exe",
+			"hash": "a8c9586fd6e9c6385e3b85242bb658e029be1b9d81ed0911200e272c380ec31d"
+		}
+	},
+	"innosetup": true,
+	"bin": ["misterdownloadmanager.exe"],
+	"shortcuts": [["misterdownloadmanager.exe", "Mister Download Manager"]],
+	"post_install": [
+		"$appDataDir = Join-Path $env:APPDATA 'misterdownloadmanager'",
+		"if (Test-Path $appDataDir) { $item = Get-Item $appDataDir -Force; if ($item.LinkType) { cmd /c rmdir \"$appDataDir\"; Write-Host \"[MDM] Removed stale link at $appDataDir\" } else { New-Item -ItemType Directory -Path $persist_dir -Force | Out-Null; Copy-Item -Path \"$appDataDir\\*\" -Destination $persist_dir -Recurse -Force -ErrorAction SilentlyContinue; Remove-Item -Path $appDataDir -Recurse -Force; Write-Host \"[MDM] Migrated existing data from $appDataDir to persist\" } } else { New-Item -ItemType Directory -Path $persist_dir -Force | Out-Null }",
+		"New-Item -ItemType Junction -Path $appDataDir -Target $persist_dir | Out-Null",
+		"Write-Host \"[MDM] Linked $appDataDir -> $persist_dir\"",
+		"$nmhost = Join-Path $dir 'misterdownloadmanager-nmhost.exe'",
+		"if (Test-Path $nmhost) { $proc = Start-Process -FilePath $nmhost -ArgumentList '--register' -Wait -PassThru -NoNewWindow; if ($proc.ExitCode -ne 0) { Write-Host \"[MDM] Browser integration not registered (exit code $($proc.ExitCode)).\" -ForegroundColor Yellow } else { Write-Host '[MDM] Browser integration registered.' } } else { Write-Host '[MDM] misterdownloadmanager-nmhost.exe not found; browser integration skipped.' -ForegroundColor Yellow }"
+	],
+	"pre_uninstall": [
+		"$appDataDir = Join-Path $env:APPDATA 'misterdownloadmanager'",
+		"if (Test-Path $appDataDir) { $item = Get-Item $appDataDir -Force; if ($item.LinkType -eq 'Junction' -or $item.LinkType -eq 'SymbolicLink') { cmd /c rmdir \"$appDataDir\"; Write-Host \"[MDM] Removed junction $appDataDir (data preserved in persist).\" } }",
+		"Write-Host '[MDM] User data preserved in scoop persist directory.'"
+	],
+	"uninstaller": {
+		"script": [
+			"$nmhost = Join-Path $dir 'misterdownloadmanager-nmhost.exe'",
+			"if (Test-Path $nmhost) { $proc = Start-Process -FilePath $nmhost -ArgumentList '--unregister' -Wait -PassThru -NoNewWindow; if ($proc.ExitCode -ne 0) { Write-Host \"[MDM] Browser integration may still be registered (exit code $($proc.ExitCode)).\" -ForegroundColor Yellow } else { Write-Host '[MDM] Browser integration unregistered.' } } else { Write-Host '[MDM] misterdownloadmanager-nmhost.exe not found, skipping unregister.' -ForegroundColor Yellow }"
+		]
+	},
+	"checkver": {
+		"github": "anefzaoui/misterdownloadmanager"
+	},
+	"autoupdate": {
+		"architecture": {
+			"64bit": {
+				"url": "https://github.com/anefzaoui/misterdownloadmanager/releases/download/v$version/MisterDownloadManager-$version-setup.exe"
+			}
+		},
+		"hash": {
+			"url": "https://github.com/anefzaoui/misterdownloadmanager/releases/download/v$version/SHA256SUMS.txt",
+			"regex": "$sha256\\s+MisterDownloadManager-$version-setup\\.exe"
+		}
+	},
+	"notes": [
+		"Settings and download list are persisted via Scoop: %APPDATA%\\misterdownloadmanager is a junction to scoop\\persist\\mister-download-manager.",
+		"On install/update, existing data in %APPDATA%\\misterdownloadmanager is migrated into the persist directory before the junction is recreated.",
+		"Browser integration is registered for the current user (HKCU) by running misterdownloadmanager-nmhost.exe --register, and undone by --unregister on uninstall.",
+		"scoop uninstall keeps the persist directory; scoop uninstall --purge removes it.",
+		"After install, add the extension from the Chrome Web Store / Firefox Add-ons (or load it by hand) and restart the browser."
+	]
+}
