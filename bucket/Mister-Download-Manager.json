@@ -10,7 +10,17 @@
         }
     },
     "innosetup": true,
-    "bin": "misterdownloadmanager.exe",
+    "bin": [
+        "misterdownloadmanager.exe",
+        [
+            "misterdownloadmanager-cli.exe",
+            "mdm-cli"
+        ],
+        [
+            "misterdownloadmanager-mcp.exe",
+            "mdm-mcp"
+        ]
+    ],
     "shortcuts": [
         [
             "misterdownloadmanager.exe",
