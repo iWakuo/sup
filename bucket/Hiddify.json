@@ -1,5 +1,5 @@
 {
-    "version": "6.0.0",
+    "version": "6.1.0",
     "description": "A cross-platform auto-proxy client based on the Sing-box universal proxy toolchain, supporting protocols such as Sing-box, Xray, TUIC, Hysteria, Reality, Trojan, SSH, etc., and providing secure and flexible network access.",
     "homepage": "https://github.com/hiddify/hiddify-app",
     "license": {
@@ -9,16 +9,22 @@
     "notes": "Data is persisted in the 'hiddify_portable_data' directory inside the app folder.",
     "architecture": {
         "64bit": {
-            "url": "https://github.com/hiddify/hiddify-app/releases/download/v6.0.0/Hiddify-Windows-Portable-x64.zip",
-            "hash": "085036c1631e1640297f2d5c1b27e9e9a81f6d2fff1beed6c0a7f9284a24ea50"
+            "url": "https://github.com/hiddify/hiddify-app/releases/download/v6.1.0/Hiddify-Windows-Portable-x64.zip",
+            "hash": "47f6f878abc6133dbe53491882056319f796c475cf8c63e78d77056386e1ea9a"
         }
     },
     "extract_dir": "Hiddify",
     "bin": [
-        ["app\\HiddifyCore.exe", "HiddifyCore"]
+        [
+            "app\\HiddifyCore.exe",
+            "HiddifyCore"
+        ]
     ],
     "shortcuts": [
-        ["app\\Hiddify.exe", "Hiddify"]
+        [
+            "app\\Hiddify.exe",
+            "Hiddify"
+        ]
     ],
     "persist": "hiddify_portable_data",
     "checkver": {
