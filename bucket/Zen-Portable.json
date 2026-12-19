@@ -1,12 +1,12 @@
 {
-    "version": "1.27b",
+    "version": "1.27.1b",
     "description": "Zen Browser 便携版，基于 Firefox，数据随目录携带，不写注册表。",
     "homepage": "https://github.com/Piracola/Zen-Portable",
     "license": "MIT",
     "architecture": {
         "64bit": {
-            "url": "https://github.com/Piracola/Zen-Portable/releases/download/1.27b/Zen_1.27b.7z",
-            "hash": "622cce018b99615a8d4b8c2dc33b372a45461c52f79cc4564e0d51ba0e62dfc8"
+            "url": "https://github.com/Piracola/Zen-Portable/releases/download/1.27.1b/Zen_1.27.1b.7z",
+            "hash": "a516daae986f98ca3f70188f06846e71807dc5ee0a9703b09795a48c4518a241"
         }
     },
     "bin": [
