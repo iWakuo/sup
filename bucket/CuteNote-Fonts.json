@@ -1,10 +1,10 @@
 {
-    "version": "0.1.0",
+    "version": "0.2.0",
     "description": "CuteNote 字体包，包含 CuteNote Regular/Bold 及 CuteNoteSC Regular 字体。",
     "homepage": "https://github.com/EmteeWhy/CuteNote",
     "license": "OFL-1.1",
-    "url": "https://github.com/EmteeWhy/CuteNote/releases/download/v0.1.0/CuteNote-Fonts-v0.1.0.zip",
-    "hash": "c34e34451e531eaa96cb39fb89efb4d6f1645bc253fc46630f7412c2d286f884",
+    "url": "https://github.com/EmteeWhy/CuteNote/releases/download/v0.2.0/CuteNote-Fonts-v0.2.0.zip",
+    "hash": "8f6b651806748245e402ce9a645f7e628deceaf6b4aec9e5d35fc8fded16d6cf",
     "installer": {
         "script": [
             "$currentBuildNumber = [int] (Get-ItemProperty \"HKLM:\\SOFTWARE\\Microsoft\\Windows NT\\CurrentVersion\").CurrentBuildNumber",
