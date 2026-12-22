@@ -1,0 +1,25 @@
+{
+    "version": "1.4.0",
+    "description": "FluidCursor - 一个为 Windows 提供流畅光标体验的工具。",
+    "homepage": "https://github.com/lyfiiu/FluidCursor",
+    "license": "MIT",
+    "url": "https://github.com/lyfiiu/FluidCursor/releases/download/v1.4.0/FluidCursor-win64-portable.zip",
+    "hash": "9E1BBADFB2A63CDA4D8286A956119D171C69C5561E61C3F2A13649472854E2EF",
+    "bin": "FluidCursor.exe",
+    "shortcuts": [
+        [
+            "FluidCursor.exe",
+            "FluidCursor"
+        ]
+    ],
+    "checkver": {
+        "github": "https://github.com/lyfiiu/FluidCursor"
+    },
+    "autoupdate": {
+        "url": "https://github.com/lyfiiu/FluidCursor/releases/download/v$version/FluidCursor-win64-portable.zip",
+        "hash": {
+            "url": "$baseurl/SHA256SUMS.txt",
+            "regex": "FluidCursor-win64-portable\\.zip\\s+([0-9A-Fa-f]{64})"
+        }
+    }
+}
