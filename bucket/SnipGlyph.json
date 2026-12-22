@@ -1,10 +1,10 @@
 {
-    "version": "0.7.1",
+    "version": "0.8.0",
     "description": "Windows 11 tray tool in pure Go: offline OCR (OneOCR from Snipping Tool), selection/screenshot translation and a clipboard history panel.",
     "homepage": "https://github.com/Aliothmoon/SnipGlyph",
     "license": "MIT",
-    "url": "https://github.com/Aliothmoon/SnipGlyph/releases/download/v0.7.1/SnipGlyph-v0.7.1-windows-amd64-portable.zip",
-    "hash": "9a3b8111908c7904a1dfcdb47b701811b4c86e7be12ca476890f72d71aa56dbb",
+    "url": "https://github.com/Aliothmoon/SnipGlyph/releases/download/v0.8.0/SnipGlyph-v0.8.0-windows-amd64-portable.zip",
+    "hash": "f2cc17ef8fb7ddef248bdce3c1bb8d863a31607794083f0ddf57a49f31d08036",
     "bin": "snipglyph.exe",
     "shortcuts": [
         [
