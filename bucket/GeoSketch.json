@@ -1,9 +1,9 @@
 {
-    "version": "0.3.9",
+    "version": "0.4.1",
     "description": "GeoSketch — 为数学讲义而生的几何画板",
     "homepage": "https://github.com/Allen-Lofy/GeoSketch",
     "license": "Freeware",
-    "url": "https://github.com/Allen-Lofy/GeoSketch/releases/download/v0.3.9/GeoSketch-Windows-0.3.9.zip",
+    "url": "https://github.com/Allen-Lofy/GeoSketch/releases/download/v0.4.1/GeoSketch-Windows-0.4.1.zip",
     "hash": "",
     "extract_dir": "GeoSketch",
     "bin": "GeoSketch.exe",
