@@ -1,0 +1,30 @@
+{
+    "version": "0.3.1",
+    "description": "Open-source Windows uninstaller: removes programs with their leftovers, shows why each leftover was found, and can restore whatever it deleted.",
+    "homepage": "https://github.com/Buggo404/RID-Uninstaller",
+    "license": "MIT",
+    "url": "https://github.com/Buggo404/RID-Uninstaller/releases/download/v0.3.1/RID-Uninstaller-0.3.1-portable.zip",
+    "hash": "0550eabd02a8b44123f7d8e912da9b18224384e3c4b36eda885aa814a0ddc1f9",
+    "bin": "rid.exe",
+    "shortcuts": [
+        [
+            "Rid Uninstaller.exe",
+            "RID Uninstaller"
+        ]
+    ],
+    "persist": "data",
+    "checkver": "github",
+    "autoupdate": {
+        "url": "https://github.com/Buggo404/RID-Uninstaller/releases/download/v$version/RID-Uninstaller-$version-portable.zip",
+        "hash": {
+            "url": "https://github.com/Buggo404/RID-Uninstaller/releases/download/v$version/SHA256SUMS.txt",
+            "regex": "$sha256\\s+RID-Uninstaller-$version-portable.zip"
+        }
+    },
+    "notes": [
+        "便携版数据（设置、隔离区、追踪记录）保存在 Scoop 的 persist 目录：",
+        "  ~/scoop/persist/rid-uninstaller/data",
+        "需要系统带有 WebView2（Windows 11 自带，Windows 10 一般已随 Edge 装好）。",
+        "命令行工具 `rid` 已加入 PATH；GUI 可执行文件为 `Rid Uninstaller.exe`，位于安装目录。"
+    ]
+}
