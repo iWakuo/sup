@@ -1,10 +1,10 @@
 {
-    "version": "0.3.2",
+    "version": "0.3.4",
     "description": "Open-source Windows uninstaller: removes programs with their leftovers, shows why each leftover was found, and can restore whatever it deleted.",
     "homepage": "https://github.com/Buggo404/RID-Uninstaller",
     "license": "MIT",
-    "url": "https://github.com/Buggo404/RID-Uninstaller/releases/download/v0.3.2/RID-Uninstaller-0.3.2-portable.zip",
-    "hash": "69acc3acd1c5407ed446f4d2736de11ba8e1d26d25cfabf0499edb05e5cd7840",
+    "url": "https://github.com/Buggo404/RID-Uninstaller/releases/download/v0.3.4/RID-Uninstaller-0.3.4-portable.zip",
+    "hash": "ad60d52a52e44449d3090626bbe3fe72fab3c173a605b722dda351fec6d7060c",
     "bin": "rid.exe",
     "shortcuts": [
         [
