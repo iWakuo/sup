@@ -1,25 +1,25 @@
 {
-    "version": "2.4.2",
-    "description": "FluidCursor - 一个为 Windows 提供流畅光标体验的工具。",
-    "homepage": "https://github.com/lyfiiu/FluidCursor",
-    "license": "MIT",
-    "url": "https://github.com/lyfiiu/FluidCursor/releases/download/v2.4.2/FluidCursor-win64-portable.zip",
-    "hash": "e56c937d5c0ebd04522aecd2b4e999046ac8fd79915093abe3115803d5a0db7a",
-    "bin": "FluidCursor.exe",
-    "shortcuts": [
-        [
-            "FluidCursor.exe",
-            "FluidCursor"
-        ]
-    ],
-    "checkver": {
-        "github": "https://github.com/lyfiiu/FluidCursor"
-    },
-    "autoupdate": {
-        "url": "https://github.com/lyfiiu/FluidCursor/releases/download/v$version/FluidCursor-win64-portable.zip",
-        "hash": {
-            "url": "$baseurl/SHA256SUMS.txt",
-            "regex": "FluidCursor-win64-portable\\.zip\\s+([0-9A-Fa-f]{64})"
-        }
-    }
+	"version": "2.4.2",
+	"description": "FluidCursor - 一个为 Windows 提供流畅光标体验的工具。",
+	"homepage": "https://github.com/lyfiiu/FluidCursor",
+	"license": "MIT",
+	"url": "https://github.com/lyfiiu/FluidCursor/releases/download/v2.4.2/FluidCursor-win64-setup.exe",
+	"hash": "8E4B883892538A7439A8972A372B95CE453EDAFDBE0673389E933D0C0E77C0A7",
+	"innosetup": true,
+	"bin": "FluidCursor.exe",
+	"shortcuts": [["FluidCursor.exe", "FluidCursor"]],
+	"env_set": {
+		"FLUIDCURSOR_PORTABLE": "1"
+	},
+	"persist": "config.json",
+	"checkver": {
+		"github": "https://github.com/lyfiiu/FluidCursor"
+	},
+	"autoupdate": {
+		"url": "https://github.com/lyfiiu/FluidCursor/releases/download/v$version/FluidCursor-win64-setup.exe",
+		"hash": {
+			"url": "$baseurl/SHA256SUMS.txt",
+			"regex": "FluidCursor-win64-setup\\.exe\\s+([0-9A-Fa-f]{64})"
+		}
+	}
 }
