@@ -1,0 +1,49 @@
+{
+	"version": "1.3.3",
+	"description": "轻快、安静、顺手的 Windows 本地多格式阅读器",
+	"homepage": "https://github.com/AsaMisogi/Asako-View",
+	"license": "Unknown",
+	"url": "https://github.com/AsaMisogi/Asako-View/releases/download/v1.3.3/AsakoView-v1.3.3-win64.zip",
+	"hash": "a34ef3723dc0e7b780c68977e5dae26b3d5810735dcb83b21f33acf0642b04c6",
+	"extract_dir": "",
+	"bin": "asako-view.exe",
+	"shortcuts": [["asako-view.exe", "Asako View"]],
+	"pre_install": [
+		"$appdata   = [Environment]::GetFolderPath('ApplicationData')",
+		"$appConfig = Join-Path $appdata 'AsakoView'",
+		"$persistDir = $persist_dir",
+		"",
+		"if (-not (Test-Path $persistDir)) { New-Item -ItemType Directory -Path $persistDir -Force | Out-Null }",
+		"",
+		"if (Test-Path $appConfig) {",
+		"    $item = Get-Item $appConfig -Force",
+		"    if ($item.LinkType -in @('Junction','SymbolicLink')) {",
+		"        $target = ($item.Target | Select-Object -First 1)",
+		"        if ($target -ne $persistDir) {",
+		"            if (Test-Path $target) {",
+		"                Get-ChildItem -Path $target -Force | Move-Item -Destination $persistDir -Force -ErrorAction SilentlyContinue",
+		"            }",
+		"            cmd /c rmdir \"$appConfig\"",
+		"        }",
+		"    } else {",
+		"        Get-ChildItem -Path $appConfig -Force | Move-Item -Destination $persistDir -Force -ErrorAction SilentlyContinue",
+		"        Remove-Item $appConfig -Recurse -Force -ErrorAction SilentlyContinue",
+		"    }",
+		"}",
+		"",
+		"if (-not (Test-Path $appConfig)) {",
+		"    New-Item -ItemType Junction -Path $appConfig -Target $persistDir | Out-Null",
+		"}"
+	],
+	"checkver": {
+		"url": "https://github.com/AsaMisogi/Asako-View/releases/latest/download/update.json",
+		"jsonpath": "$.payload.version"
+	},
+	"autoupdate": {
+		"url": "https://github.com/AsaMisogi/Asako-View/releases/download/v$version/AsakoView-v$version-win64.zip",
+		"hash": {
+			"url": "https://github.com/AsaMisogi/Asako-View/releases/download/v$version/update.json",
+			"jsonpath": "$.payload.full.sha256"
+		}
+	}
+}
