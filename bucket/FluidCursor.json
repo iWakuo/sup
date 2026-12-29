@@ -1,10 +1,10 @@
 {
-    "version": "2.5.1",
+    "version": "2.5.2",
     "description": "FluidCursor - 一个为 Windows 提供流畅光标体验的工具。",
     "homepage": "https://github.com/lyfiiu/FluidCursor",
     "license": "MIT",
-    "url": "https://github.com/lyfiiu/FluidCursor/releases/download/v2.5.1/FluidCursor-win64-setup.exe",
-    "hash": "d7bad6541c5f7e5878285226a7e424036bb344ff1231229178316d956e943781",
+    "url": "https://github.com/lyfiiu/FluidCursor/releases/download/v2.5.2/FluidCursor-win64-setup.exe",
+    "hash": "72d8c0ee01215f11e9251e27d01b633ba2c54daee9acd6b6910592881c082abc",
     "innosetup": true,
     "bin": "FluidCursor.exe",
     "shortcuts": [
