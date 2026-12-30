@@ -1,5 +1,5 @@
 {
-    "version": "2.0.3",
+    "version": "2.1.1",
     "description": "High-performance GPU terminal emulator and pure-Rust SSH workstation",
     "homepage": "https://pawsh.larou.io",
     "license": {
@@ -8,12 +8,12 @@
     },
     "architecture": {
         "64bit": {
-            "url": "https://github.com/laolarou726/Pawsh/releases/download/v2.0.3/Pawsh-2.0.3-windows-x86_64.zip",
-            "hash": "69230131a04876b278774ff848b007c08eb1c107b4f2071073e2a400822f4aed"
+            "url": "https://github.com/laolarou726/Pawsh/releases/download/v2.1.1/Pawsh-2.1.1-windows-x86_64.zip",
+            "hash": "fcad5c8934590f6c22485f4cff3c4887eee8e81322aef14108af86576954c9cd"
         },
         "arm64": {
-            "url": "https://github.com/laolarou726/Pawsh/releases/download/v2.0.3/Pawsh-2.0.3-windows-arm64.zip",
-            "hash": "c1c9b67a9a5dcac38c005652ab6e3d1e7d863ca15dcd0c41279bf7fe5e4d06a3"
+            "url": "https://github.com/laolarou726/Pawsh/releases/download/v2.1.1/Pawsh-2.1.1-windows-arm64.zip",
+            "hash": "d126d4e5be8e200d356729ca6e13e02357c5fd2ec2e198c96f7bb6a658c809ac"
         }
     },
     "bin": "pawsh.exe",
