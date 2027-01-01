@@ -1,12 +1,12 @@
 {
-    "version": "1.8.11",
+    "version": "1.8.12",
     "description": "Steam 本地入库图形界面：搜索入库、清单/密钥源级联、DLC 全解锁、联机启动、免 Steam 启动、D 加密模式切换。",
     "homepage": "https://github.com/hazjy/OSTGUI",
     "license": "GPL-3.0",
     "architecture": {
         "64bit": {
-            "url": "https://github.com/hazjy/OSTGUI/releases/download/v1.8.11/OSTGUI-v1.8.11.zip",
-            "hash": "f69e84b33d066f3184227b8214342b4900a793c3dcf57be034a59e3df7d9a5f6"
+            "url": "https://github.com/hazjy/OSTGUI/releases/download/v1.8.12/OSTGUI-v1.8.12.zip",
+            "hash": "ca7a52e9971b135e380457be61903d89e4db54ae3f33f53426687303a311e4fb"
         }
     },
     "extract_dir": "",
